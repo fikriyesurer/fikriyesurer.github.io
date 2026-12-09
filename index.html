@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fikriye Sürer — Playable Ads Developer</title>
+<meta name="description" content="HTML5 playable ads for mobile games: Phaser, TypeScript and vanilla JS, exported for AppLovin, Unity Ads, ironSource, Google, Meta, Moloco, Mintegral and TikTok.">
+<meta property="og:title" content="Fikriye Sürer — Playable Ads Developer">
+<meta property="og:description" content="Six playable ads you can try in the browser, each exported for 8 ad networks.">
+<meta property="og:image" content="https://fikriyesurer.github.io/img/crystal-cascade.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0f17;--panel:#151826;--panel2:#1b1f31;--line:#262b42;
+  --text:#eceef6;--muted:#9aa1b9;--accent:#ff8a3d;--accent2:#ffb36b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(13,15,23,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-weight:800;letter-spacing:-.01em}
+.brand span{color:var(--accent)}
+nav ul{display:flex;gap:28px;list-style:none;font-size:14px;font-weight:600;color:var(--muted)}
+nav ul a:hover{color:var(--text)}
+
+/* hero */
+.hero{padding:96px 0 72px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2);margin-bottom:18px}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.05;letter-spacing:-.03em;font-weight:800;max-width:820px}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{margin-top:22px;font-size:18px;color:var(--muted);max-width:640px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border-radius:12px;font-weight:700;font-size:15px;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--accent);color:#1a0d02}
+.btn.primary:hover{background:var(--accent2)}
+.btn.ghost{border:1px solid var(--line);background:var(--panel)}
+.btn.ghost:hover{background:var(--panel2)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:64px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.stat{background:var(--panel);padding:22px 24px}
+.stat b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em}
+.stat span{font-size:14px;color:var(--muted)}
+
+/* sections */
+section{padding:72px 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:36px}
+h2{font-size:clamp(28px,4vw,38px);letter-spacing:-.02em;font-weight:800}
+.sec-head p{color:var(--muted);max-width:460px;font-size:15px}
+
+/* work grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.card:hover{border-color:#3a4166;transform:translateY(-3px)}
+.thumb{position:relative;aspect-ratio:4/5;overflow:hidden;background:#0a0c13;cursor:pointer}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .4s}
+.card:hover .thumb img{transform:scale(1.03)}
+.play-badge{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:8px;background:rgba(13,15,23,.88);border:1px solid rgba(255,255,255,.12);padding:9px 14px;border-radius:999px;font-size:13px;font-weight:700}
+.play-badge i{width:0;height:0;border-left:9px solid var(--accent);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.genre{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent2)}
+.card h3{font-size:20px;letter-spacing:-.01em}
+.card p{font-size:14px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tag{font-size:12px;font-weight:600;color:#c9cde0;background:var(--panel2);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+.links{display:flex;gap:16px;font-size:13px;font-weight:700;margin-top:6px}
+.links a{color:var(--accent2)}
+.links a:hover{text-decoration:underline}
+
+/* networks */
+.nets{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.net{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.net b{display:block;font-size:16px}
+.net code{display:block;margin-top:6px;font-size:12px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.note{margin-top:20px;color:var(--muted);font-size:14px;max-width:760px}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
+.step .n{font-size:13px;font-weight:800;color:var(--accent)}
+.step h3{margin:8px 0 8px;font-size:18px}
+.step ul{list-style:none;color:var(--muted);font-size:14px;display:grid;gap:6px}
+.step li::before{content:"—";color:#4a5175;margin-right:8px}
+
+/* about */
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:start}
+.about p{color:var(--muted);margin-bottom:14px}
+.skills{display:flex;flex-wrap:wrap;gap:8px}
+.skills .tag{font-size:13px;padding:7px 13px}
+
+/* contact */
+.contact{background:linear-gradient(135deg,#1d1a2c,#24180f);border:1px solid var(--line);border-radius:24px;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.contact p{color:var(--muted);margin-top:8px}
+footer{padding:36px 0 48px;color:#5f6684;font-size:13px}
+
+/* player */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(5,6,10,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;gap:28px}
+.modal.on{display:flex}
+.phone{width:min(390px,92vw);height:min(800px,88vh);border-radius:34px;padding:10px;background:#05060a;box-shadow:0 0 0 2px #2a2f47,0 30px 80px rgba(0,0,0,.6)}
+.phone iframe{width:100%;height:100%;border:0;border-radius:26px;background:#000}
+.side{display:flex;flex-direction:column;gap:10px}
+.side button{height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:700 14px Manrope,sans-serif;cursor:pointer}
+.side button:hover{background:var(--panel2)}
+.side .t{font-weight:800;font-size:18px;margin-bottom:4px}
+
+@media (max-width:900px){
+  .grid,.steps{grid-template-columns:1fr 1fr}
+  .nets{grid-template-columns:1fr 1fr}
+  .about{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  nav ul{display:none}
+  .side{position:absolute;top:16px;right:16px}
+  .side .t{display:none}
+}
+@media (max-width:600px){
+  .grid,.steps{grid-template-columns:1fr}
+  .hero{padding:64px 0 48px}
+  .contact{padding:32px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="brand">Fikriye Sürer<span>.</span></a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#networks">Networks</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Playable Ads Developer · HTML5 · Phaser · TypeScript</span>
+    <h1>Playable ads that <em>teach the game</em> in 3 seconds and end on the install.</h1>
+    <p class="lead">I build lightweight HTML5 playables for mobile games: a guided first move, satisfying feedback and a clear end card. Every ad is a single file and ships ready for the major ad networks.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#work">Play my ads</a>
+      <a class="btn ghost" href="https://github.com/fikriyesurer" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn ghost" href="mailto:fprimestudio@gmail.com">Email me</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>6</b><span>playable ads, all playable here</span></div>
+      <div class="stat"><b>8</b><span>ad networks per ad</span></div>
+      <div class="stat"><b>56/56</b><span>network packages passing validation</span></div>
+      <div class="stat"><b>&lt; 2 MB</b><span>Meta builds, single HTML</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Selected work</h2>
+      <p>Tap any card to play it in a phone frame. Each one covers a different genre and a different hook.</p>
+    </div>
+    <div class="grid">
+
+      <article class="card">
+        <div class="thumb" data-play="play/crystal-cascade-a.html" data-title="Crystal Cascade" data-b="play/crystal-cascade-b.html">
+          <img src="img/crystal-cascade.webp" alt="Crystal Cascade match-3 playable ad" loading="lazy">
+          <span class="play-badge"><i></i>Play</span>
+        </div>
+        <div class="body">
+          <span class="genre">Match-3 · A/B test</span>
+          <h3>Crystal Cascade</h3>
+          <p>Two variants from one codebase: a line-gem tutorial against a rainbow-gem "big win" opening, with different goals, move counts and CTA copy.</p>
+          <div class="links">
+            <a href="play/crystal-cascade-a.html" target="_blank" rel="noopener">Variant A</a>
+            <a href="play/crystal-cascade-b.html" target="_blank" rel="noopener">Variant B</a>
+            <a href="https://github.com/fikriyesurer/crystal-cascade-playable" target="_blank" rel="noopener">Source code</a>
+          </div>
+          <div class="tags"><span class="tag">Phaser 3</span><span class="tag">TypeScript</span><span class="tag">Vite</span><span class="tag">Unit tests</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb" data-play="play/cozy-cafe.html" data-title="Cozy Cafe">
+          <img src="img/cozy-cafe.webp" alt="Cozy Cafe merge playable ad" loading="lazy">
+          <span class="play-badge"><i></i>Play</span>
+        </div>
+        <div class="body">
+          <span class="genre">Merge · Story</span>
+          <h3>Cozy Cafe</h3>
+          <p>A run-down cafe and three worried regulars. Each customer orders two or three items; merge ingredients on the grid to serve them.</p>
+          <div class="tags"><span class="tag">Merge-2</span><span class="tag">Narrative hook</span><span class="tag">Canvas</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb" data-play="play/dream-room.html" data-title="Dream Room">
+          <img src="img/dream-room.webp" alt="Dream Room makeover playable ad" loading="lazy">
+          <span class="play-badge"><i></i>Play</span>
+        </div>
+        <div class="body">
+          <span class="genre">Home makeover</span>
+          <h3>Dream Room</h3>
+          <p>An old, messy room turned cozy: paint the walls, choose the bed, add decor. Every choice is previewed before it is confirmed, ending on a before/after reveal.</p>
+          <div class="tags"><span class="tag">Preview &amp; confirm</span><span class="tag">Before / after</span><span class="tag">Character reactions</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb" data-play="play/dream-house.html" data-title="Dream House">
+          <img src="img/dream-house.webp" alt="Dream House builder playable ad" loading="lazy">
+          <span class="play-badge"><i></i>Play</span>
+        </div>
+        <div class="body">
+          <span class="genre">Builder · 3D</span>
+          <h3>Dream House</h3>
+          <p>A family describes their dream home and the player picks each part. They react to how close every pick is to their taste, and the ad ends with their dream vs. your build.</p>
+          <div class="tags"><span class="tag">Isometric 3D</span><span class="tag">Customer requests</span><span class="tag">Comparison end card</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb" data-play="play/pin-pour.html" data-title="Pin Pour">
+          <img src="img/pin-pour.webp" alt="Pin Pour physics puzzle playable ad" loading="lazy">
+          <span class="play-badge"><i></i>Play</span>
+        </div>
+        <div class="body">
+          <span class="genre">Physics puzzle</span>
+          <h3>Pin Pour</h3>
+          <p>Pull the pins in the right order and pour the balls into the jar. Real-time ball physics in a very small file.</p>
+          <div class="tags"><span class="tag">Pull-the-pin</span><span class="tag">Ball physics</span><span class="tag">~180 KB</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb" data-play="play/lantern-lake-mahjong.html" data-title="Lantern Lake Mahjong">
+          <img src="img/lantern-lake-mahjong.webp" alt="Lantern Lake Mahjong playable ad" loading="lazy">
+          <span class="play-badge"><i></i>Play</span>
+        </div>
+        <div class="body">
+          <span class="genre">Tile matching</span>
+          <h3>Lantern Lake Mahjong</h3>
+          <p>The playable for my own mahjong solitaire game: a calm lakeside level with a guided first match, hint, shuffle and undo.</p>
+          <div class="tags"><span class="tag">Mahjong</span><span class="tag">Hint system</span><span class="tag">~380 KB</span></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="networks">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Ready for every network</h2>
+      <p>One build step produces the upload package each network expects, with its own CTA call and file layout.</p>
+    </div>
+    <div class="nets">
+      <div class="net"><b>AppLovin</b><code>MRAID · mraid.open()</code></div>
+      <div class="net"><b>Unity Ads</b><code>MRAID · mraid.open()</code></div>
+      <div class="net"><b>ironSource</b><code>MRAID · mraid.open()</code></div>
+      <div class="net"><b>Google Ads</b><code>ZIP · ExitApi.exit()</code></div>
+      <div class="net"><b>Meta</b><code>HTML ≤ 2 MB · FbPlayableAd</code></div>
+      <div class="net"><b>Moloco</b><code>HTML · FbPlayableAd</code></div>
+      <div class="net"><b>Mintegral</b><code>ZIP · gameReady / gameEnd / install()</code></div>
+      <div class="net"><b>TikTok / Pangle</b><code>ZIP · openAppStore()</code></div>
+    </div>
+    <p class="note">Every package is checked automatically: file size against the network limit, the CTA call, no unexpected external requests, no blocked storage APIs, and a headless run that plays the ad through to the end card. Built-in analytics events cover load, first interaction, engagement, end card and CTA click.</p>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>How I work</h2>
+      <p>From your game's core loop to network-ready packages.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="n">01</span>
+        <h3>Hook &amp; storyboard</h3>
+        <ul><li>Pick the one mechanic that sells the game</li><li>Script the first move as a tutorial</li><li>Plan A/B variants</li></ul>
+      </div>
+      <div class="step">
+        <span class="n">02</span>
+        <h3>Build &amp; polish</h3>
+        <ul><li>Portrait and landscape layouts</li><li>Juice: feedback, sound, particles</li><li>Fail-safe end card within 45 seconds</li></ul>
+      </div>
+      <div class="step">
+        <span class="n">03</span>
+        <h3>Package &amp; test</h3>
+        <ul><li>Per-network builds and size checks</li><li>Analytics events wired in</li><li>Checked in network preview tools</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2 style="margin-bottom:20px">About me</h2>
+      <p>I'm Fikriye, a self-taught game developer from Turkey working under the name F Prime Studio. I make Android games in Unity, and two of them are live on Google Play.</p>
+      <p>Playable ads are where game design and marketing meet, and that is the part I enjoy most: finding the moment in a game that makes someone want to keep playing, then fitting it into 30 seconds and a few megabytes.</p>
+      <p>I'm open to remote freelance and full-time roles in playable ad development.</p>
+    </div>
+    <div>
+      <h3 style="margin-bottom:14px;font-size:16px;color:var(--muted)">Tools &amp; skills</h3>
+      <div class="skills">
+        <span class="tag">HTML5 / Canvas / WebGL</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">Phaser 3</span><span class="tag">Vite</span><span class="tag">Vitest</span><span class="tag">MRAID</span><span class="tag">Ad network specs</span><span class="tag">Asset optimization</span><span class="tag">Unity / C#</span><span class="tag">Android Studio</span><span class="tag">Python build tooling</span><span class="tag">Git</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>Need a playable for your game?</h2>
+        <p>Send me your game and target networks, and I'll reply with a hook idea and a timeline.</p>
+      </div>
+      <div class="cta-row" style="margin-top:0">
+        <a class="btn primary" href="mailto:fprimestudio@gmail.com">fprimestudio@gmail.com</a>
+        <a class="btn ghost" href="https://www.fiverr.com/fprimestudio" target="_blank" rel="noopener">Fiverr</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Fikriye Sürer · F Prime Studio</div>
+</footer>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="phone"><iframe id="frame" title="Playable ad" allow="autoplay"></iframe></div>
+  <div class="side">
+    <div class="t" id="mt"></div>
+    <button id="restart">Restart</button>
+    <button id="variant" hidden>Switch to B</button>
+    <button id="close">Close</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var modal = document.getElementById('modal'), frame = document.getElementById('frame');
+  var title = document.getElementById('mt'), vbtn = document.getElementById('variant');
+  var cur = null, alt = null;
+  function open(src, name, b) {
+    if (window.innerWidth < 600) { window.open(src, '_blank'); return; }
+    cur = src; alt = b || null;
+    title.textContent = name;
+    vbtn.hidden = !alt; vbtn.textContent = 'Switch to B';
+    frame.src = src;
+    modal.classList.add('on'); modal.setAttribute('aria-hidden', 'false');
+  }
+  function close() {
+    modal.classList.remove('on'); modal.setAttribute('aria-hidden', 'true');
+    frame.src = 'about:blank';
+  }
+  document.querySelectorAll('[data-play]').forEach(function (el) {
+    el.addEventListener('click', function () { open(el.dataset.play, el.dataset.title, el.dataset.b); });
+  });
+  document.getElementById('close').onclick = close;
+  document.getElementById('restart').onclick = function () { frame.src = cur; };
+  vbtn.onclick = function () {
+    var t = cur; cur = alt; alt = t;
+    vbtn.textContent = vbtn.textContent === 'Switch to B' ? 'Switch to A' : 'Switch to B';
+    frame.src = cur;
+  };
+  modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+</body>
+</html>
